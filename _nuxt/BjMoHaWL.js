@@ -1,0 +1,1 @@
+import{o as e}from"#entry";function t(){let t=e().app.baseURL.replace(/\/$/,``);return e=>`${t}/${e.replace(/^\//,``)}`}export{t};
