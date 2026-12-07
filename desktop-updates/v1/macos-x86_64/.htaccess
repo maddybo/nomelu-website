@@ -1,0 +1,4 @@
+# Both Mac manifests can reference the same signed universal archive.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([a-f0-9]{64}\.zip)$ /desktop-updates/v1/macos-aarch64/$1 [END]
