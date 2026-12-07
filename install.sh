@@ -24,7 +24,7 @@ install_nomelu() {
     if [[ $(uname -s) != Linux || $(uname -m) != x86_64 ]]; then
         echo "These packages require x86-64 Linux." >&2; return 1
     fi
-    local format=${1:-auto} base='https://github.com/maddybo/nomelu-website/releases/download/desktop-0.0.7' file digest
+    local format=${1:-auto} base='https://github.com/maddybo/nomelu-website/releases/download/desktop-0.1.0' file digest
     if [[ $format == auto ]]; then
         local ID='' ID_LIKE=''
         if [[ -r /etc/os-release ]]; then . /etc/os-release; fi
@@ -34,9 +34,9 @@ install_nomelu() {
         esac
     fi
     case "$format" in
-        deb) file='nomelu_0.0.7_amd64.deb'; digest='04911bceeaac9581d1ad918173fc537b085eb479a3c98324ac6fa34ecef0c534';;
-        flatpak) file='Nomelu-0.0.7-x86_64.flatpak'; digest='32ee51ae16d67643b0d9f29ed86400ae6ce461a02785eebe3507b3e87315357c';;
-        appimage) file='Nomelu-0.0.7-x86_64.AppImage'; digest='e89cf670acc86027285f40dc17ec8934bfecc039a2e3e3e1020caf60461452a6';;
+        deb) file='nomelu_0.1.0_amd64.deb'; digest='41c40ef995370659adc0d4a7114010ccacde8cad709fcca31fb8b8204ae3fa81';;
+        flatpak) file='Nomelu-0.1.0-x86_64.flatpak'; digest='491a855a77ee9ca641e6c508e486f58b8156f5c9086192c73d9ed7fb22e8551e';;
+        appimage) file='Nomelu-0.1.0-x86_64.AppImage'; digest='6eb5031763987c5e3e2b71da853c9f680a3250d8d3676249833c943ebce6e72d';;
         *) echo "Usage: bash install.sh [deb|flatpak|appimage]" >&2; return 2 ;;
     esac
     case "$format" in
